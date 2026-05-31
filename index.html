@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2025-2 九年级二模 普高上线率分析报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--fs-base:14px;--fs-h1:24px;--fs-h2:18px;--fs-card-label:13px;--fs-card-value:22px;--fs-card-sub:11px;--fs-table:13px;--fs-note:12px;--fs-tab:13px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#f0f2f5;color:#333;font-size:var(--fs-base);transition:font-size .2s}
+.header{background:linear-gradient(135deg,#1a5c2a,#2d8a4e);color:#fff;padding:28px 40px;text-align:center}
+.header h1{font-size:var(--fs-h1);margin-bottom:8px}
+.header p{font-size:var(--fs-base);opacity:.85}
+.container{max-width:1500px;margin:0 auto;padding:24px}
+.card{background:#fff;border-radius:10px;padding:24px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card h2{font-size:var(--fs-h2);color:#2d8a4e;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid #e8ecf1;display:flex;align-items:center;gap:10px}
+.card h2 .badge{font-size:12px;background:#2d8a4e;color:#fff;padding:3px 10px;border-radius:12px;font-weight:400}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.stat-card{background:#fff;border-radius:8px;padding:16px;text-align:center;border:1px solid #e8ecf1;transition:transform .15s}
+.stat-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.stat-card .label{font-size:var(--fs-card-label);color:#666;margin-bottom:4px}
+.stat-card .value{font-size:var(--fs-card-value);font-weight:bold;color:#2d8a4e}
+.stat-card.warn .value{color:#CC0000}
+.stat-card .sub{font-size:var(--fs-card-sub);color:#999;margin-top:2px}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chart-container{position:relative;height:400px}
+.chart-container.wide{grid-column:1/-1;height:420px}
+.scroll-table{overflow-x:auto;max-height:65vh;overflow-y:auto}
+.scroll-table.tall{max-height:70vh}
+table{width:100%;border-collapse:collapse;font-size:var(--fs-table)}
+thead{position:sticky;top:0;z-index:2}
+th{background:#2d8a4e;color:#fff;padding:10px 6px;text-align:center;font-weight:600;white-space:nowrap;font-size:var(--fs-table)}
+td{padding:7px 6px;text-align:center;border-bottom:1px solid #e8ecf1;font-size:var(--fs-table)}
+tr:hover{background:#f8f9fb}
+tr.top-row:hover{background:#e8f4ec!important}
+.red{color:#CC0000;font-weight:bold}.rbg{background:#FFE8E8}.obg{background:#FFF0E0}.ybg{background:#FFF9E6}.gbg{background:#E8F5E9}
+.note{font-size:var(--fs-note);color:#999;margin-top:12px;line-height:1.6}
+.tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap;border-bottom:2px solid #e8ecf1}
+.tab-btn{padding:8px 18px;border:none;background:transparent;cursor:pointer;font-size:var(--fs-tab);color:#666;border-radius:8px 8px 0 0;transition:all .15s;white-space:nowrap}
+.tab-btn:hover{background:#f0f2f5;color:#2d8a4e}
+.tab-btn.active{background:#2d8a4e;color:#fff;font-weight:bold}
+.toolbar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.toolbar input,.toolbar select{padding:6px 12px;border:1px solid #ddd;border-radius:6px;font-size:13px;outline:none}
+.toolbar input:focus,.toolbar select:focus{border-color:#2d8a4e}
+.toolbar input{width:180px}
+.toolbar .result-count{font-size:12px;color:#999;margin-left:auto}
+.legend-bar{display:flex;gap:16px;margin-bottom:8px;font-size:12px;color:#666;flex-wrap:wrap}
+.legend-bar span{display:flex;align-items:center;gap:4px}
+.legend-dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.font-ctrl{position:fixed;bottom:30px;right:30px;z-index:9999;background:#fff;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,.15);padding:5px;display:flex;flex-direction:column;align-items:center;gap:2px;user-select:none}
+.font-ctrl button{width:40px;height:36px;border:none;background:#f0f2f5;cursor:pointer;font-size:18px;color:#333;border-radius:8px;transition:background .15s;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.font-ctrl button:hover{background:#E0E4EA}
+.font-ctrl .size-display{font-size:12px;color:#999;padding:2px 0;min-width:30px;text-align:center}
+.font-ctrl .reset-btn{font-size:11px;height:28px;color:#2d8a4e}
+.bar-green{background:#2d8a4e;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;display:inline-block}
+.bar-red{background:#CC0000;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;display:inline-block}
+@media(max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}.chart-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>2025-2 九年级中考二模 普高上线率分析报告</h1>
+  <p>普高线 377 分 | 统计基准：实际参加考试人数 | 基于线性回归法的学科参考临界线</p>
+</div>
+
+<div class="container" id="mainContainer">
+
+  <div class="card"><h2>全校数据概览</h2>
+    <div class="stats-grid" id="overviewGrid"></div>
+    <div class="stats-grid" style="grid-template-columns:repeat(5,1fr);margin-top:10px" id="subjectGrid"></div>
+  </div>
+
+  <div class="chart-row">
+    <div class="card"><h2>各班普高上线率</h2><div class="chart-container"><canvas id="rateChart"></canvas></div><p class="note">绿色=实际上线率，虚线=普高线377分。按上线率降序排列。</p></div>
+    <div class="card"><h2>未上线学生薄弱学科分布</h2><div class="chart-container"><canvas id="weakChart"></canvas></div><p class="note">48名未上线学生中各学科未达参考临界线的人数。科学最普遍（42人，87.5%）。</p></div>
+  </div>
+
+  <div class="card"><h2>班级上线率排名</h2><div class="scroll-table"><table><thead><tr><th>排名</th><th>班级</th><th>参考人数</th><th>上线人数</th><th>未上线人数</th><th>上线率</th><th>状态</th></tr></thead><tbody id="rankBody"></tbody></table></div></div>
+
+  <div class="card"><h2>学科参考临界线分析</h2><div class="scroll-table"><table><thead><tr><th>学科</th><th>回归截距(α)</th><th>回归系数(β)</th><th>R²</th><th>总分=377时预测</th><th>参考临界线</th><th>未达标人数</th><th>占比(48人中)</th></tr></thead><tbody id="refBody"></tbody></table></div><p class="note">方法：对全体658名参与学生数据，构建"学科分数=α+β×总分"线性回归模型。代入总分=377，反推各学科对应临界分数。若学生某科低于该线，则标记为该生薄弱学科。</p></div>
+
+  <div class="card">
+    <h2>未上线学生完整名单 <span class="badge" id="belowCount"></span></h2>
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="🔍 搜索姓名..." oninput="filterBelow()">
+      <select id="classFilter" onchange="filterBelow()"><option value="">全部班级</option></select>
+      <label><input type="checkbox" id="weakFilter" onchange="filterBelow()"> 仅看有薄弱学科的</label>
+      <span class="result-count" id="resultCount"></span>
+    </div>
+    <div class="legend-bar">
+      <span><span class="legend-dot" style="background:#FFE8E8"></span> 未达学科参考线（薄弱学科）</span>
+      <span><span class="legend-dot" style="background:#FFF9E6"></span> 未上线人数>0的班级</span>
+    </div>
+    <div class="scroll-table tall"><table><thead><tr><th>序号</th><th>班级</th><th>姓名</th><th>语文</th><th>数学</th><th>英语</th><th>科学</th><th>社会</th><th>总分</th><th>距普高线</th><th>薄弱学科</th><th>薄弱数</th></tr></thead><tbody id="belowBody"></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>分班未上线明细</h2>
+    <div class="toolbar">
+      <select id="clsDetailSelect" onchange="showClassDetail()"></select>
+      <span class="result-count" id="clsDetailInfo"></span>
+    </div>
+    <div class="scroll-table tall"><table><thead><tr><th>序号</th><th>姓名</th><th>语文</th><th>数学</th><th>英语</th><th>科学</th><th>社会</th><th>总分</th><th>距普高线</th><th>薄弱学科</th><th>薄弱数</th></tr></thead><tbody id="clsDetailBody"></tbody></table></div>
+  </div>
+
+  <div class="card"><h2>分析说明</h2><div class="note" style="background:#f8f9fb;padding:14px;border-radius:6px" id="analysisNote"></div></div>
+</div>
+
+<div class="font-ctrl">
+  <button onclick="changeFontSize(1)" title="放大">A⁺</button>
+  <span class="size-display" id="sizeDisplay">100%</span>
+  <button onclick="changeFontSize(-1)" title="缩小">A⁻</button>
+  <button class="reset-btn" onclick="resetFontSize()">重置</button>
+</div>
+
+<script>
+var D;
+// Inline data
+D = {"total_n": 658, "total_above": 610, "total_below": 48, "total_rate": 92.7, "cutoff": 377, "subjects": ["语文", "数学", "英语", "科学", "社会"], "class_data": [{"班级": 1, "参考人数": 48, "上线人数": 48, "未上线人数": 0, "上线率": 1.0}, {"班级": 2, "参考人数": 46, "上线人数": 46, "未上线人数": 0, "上线率": 1.0}, {"班级": 3, "参考人数": 47, "上线人数": 47, "未上线人数": 0, "上线率": 1.0}, {"班级": 4, "参考人数": 40, "上线人数": 40, "未上线人数": 0, "上线率": 1.0}, {"班级": 5, "参考人数": 43, "上线人数": 40, "未上线人数": 3, "上线率": 0.9302325581395349}, {"班级": 6, "参考人数": 45, "上线人数": 45, "未上线人数": 0, "上线率": 1.0}, {"班级": 7, "参考人数": 47, "上线人数": 46, "未上线人数": 1, "上线率": 0.9787234042553191}, {"班级": 8, "参考人数": 38, "上线人数": 37, "未上线人数": 1, "上线率": 0.9736842105263158}, {"班级": 9, "参考人数": 43, "上线人数": 37, "未上线人数": 6, "上线率": 0.8604651162790697}, {"班级": 10, "参考人数": 43, "上线人数": 36, "未上线人数": 7, "上线率": 0.8372093023255814}, {"班级": 11, "参考人数": 44, "上线人数": 33, "未上线人数": 11, "上线率": 0.75}, {"班级": 12, "参考人数": 43, "上线人数": 36, "未上线人数": 7, "上线率": 0.8372093023255814}, {"班级": 13, "参考人数": 43, "上线人数": 38, "未上线人数": 5, "上线率": 0.8837209302325582}, {"班级": 14, "参考人数": 43, "上线人数": 36, "未上线人数": 7, "上线率": 0.8372093023255814}, {"班级": 15, "参考人数": 20, "上线人数": 20, "未上线人数": 0, "上线率": 1.0}, {"班级": 16, "参考人数": 25, "上线人数": 25, "未上线人数": 0, "上线率": 1.0}], "ref_lines": {"语文": {"ref": 83, "r2": 0.618, "a": 46.0, "b": 0.0968}, "数学": {"ref": 78, "r2": 0.709, "a": 12.68, "b": 0.1733}, "英语": {"ref": 59, "r2": 0.783, "a": -46.0, "b": 0.2787}, "科学": {"ref": 96, "r2": 0.834, "a": -22.22, "b": 0.3146}, "社会": {"ref": 61, "r2": 0.694, "a": 9.55, "b": 0.1365}}, "weak_summary": {"语文": 27, "数学": 31, "英语": 35, "科学": 42, "社会": 37}, "below_students": [{"seq": 1, "cls": 5, "name": "林子辰", "scores": {"语文": 91.5, "数学": 53.0, "英语": 61.5, "科学": 90.0, "社会": 54.0}, "total": 350.0, "gap": -27.0, "weak": ["数学", "科学", "社会"]}, {"seq": 2, "cls": 5, "name": "郭君浩", "scores": {"语文": 73.5, "数学": 70.0, "英语": 57.0, "科学": 101.0, "社会": 63.0}, "total": 364.5, "gap": -12.5, "weak": ["语文", "数学", "英语"]}, {"seq": 3, "cls": 5, "name": "李明翰", "scores": {"语文": 80.0, "数学": 104.0, "英语": 44.0, "科学": 91.5, "社会": 49.0}, "total": 368.5, "gap": -8.5, "weak": ["语文", "英语", "科学", "社会"]}, {"seq": 4, "cls": 7, "name": "缪世豪", "scores": {"语文": 75.0, "数学": 72.0, "英语": 71.0, "科学": 69.0, "社会": 63.0}, "total": 350.0, "gap": -27.0, "weak": ["语文", "数学", "科学"]}, {"seq": 5, "cls": 8, "name": "金如妍", "scores": {"语文": 88.5, "数学": 61.0, "英语": 53.5, "科学": 93.0, "社会": 71.0}, "total": 367.0, "gap": -10.0, "weak": ["数学", "英语", "科学"]}, {"seq": 6, "cls": 9, "name": "蔡昊然", "scores": {"语文": 65.5, "数学": 60.0, "英语": 50.0, "科学": 68.0, "社会": 52.0}, "total": 295.5, "gap": -81.5, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 7, "cls": 9, "name": "廖乾方", "scores": {"语文": 79.5, "数学": 63.0, "英语": 50.5, "科学": 73.5, "社会": 47.0}, "total": 313.5, "gap": -63.5, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 8, "cls": 9, "name": "薛博淳", "scores": {"语文": 77.5, "数学": 61.0, "英语": 58.5, "科学": 85.0, "社会": 43.0}, "total": 325.0, "gap": -52.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 9, "cls": 9, "name": "汤嘉琪", "scores": {"语文": 75.5, "数学": 79.0, "英语": 64.0, "科学": 66.0, "社会": 43.0}, "total": 327.5, "gap": -49.5, "weak": ["语文", "科学", "社会"]}, {"seq": 10, "cls": 9, "name": "池皓宇", "scores": {"语文": 83.5, "数学": 92.0, "英语": 72.5, "科学": 63.5, "社会": 49.0}, "total": 360.5, "gap": -16.5, "weak": ["科学", "社会"]}, {"seq": 11, "cls": 9, "name": "贾一冉", "scores": {"语文": 67.5, "数学": 84.0, "英语": 54.0, "科学": 115.5, "社会": 46.0}, "total": 367.0, "gap": -10.0, "weak": ["语文", "英语", "社会"]}, {"seq": 12, "cls": 10, "name": "张雅婷", "scores": {"语文": 76.0, "数学": 61.0, "英语": 48.0, "科学": 45.0, "社会": 42.0}, "total": 272.0, "gap": -105.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 13, "cls": 10, "name": "何依挛", "scores": {"语文": 62.5, "数学": 74.0, "英语": 58.5, "科学": 69.5, "社会": 34.0}, "total": 298.5, "gap": -78.5, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 14, "cls": 10, "name": "陈睿雨", "scores": {"语文": 93.5, "数学": 58.0, "英语": 50.0, "科学": 57.5, "社会": 57.0}, "total": 316.0, "gap": -61.0, "weak": ["数学", "英语", "科学", "社会"]}, {"seq": 15, "cls": 10, "name": "郑睿", "scores": {"语文": 84.0, "数学": 47.0, "英语": 76.0, "科学": 57.0, "社会": 56.0}, "total": 320.0, "gap": -57.0, "weak": ["数学", "科学", "社会"]}, {"seq": 16, "cls": 10, "name": "许姝彦", "scores": {"语文": 79.5, "数学": 85.0, "英语": 55.0, "科学": 89.0, "社会": 50.0}, "total": 358.5, "gap": -18.5, "weak": ["语文", "英语", "科学", "社会"]}, {"seq": 17, "cls": 10, "name": "虞瑞阳", "scores": {"语文": 87.5, "数学": 73.0, "英语": 40.5, "科学": 103.0, "社会": 62.0}, "total": 366.0, "gap": -11.0, "weak": ["数学", "英语"]}, {"seq": 18, "cls": 10, "name": "蔡均均", "scores": {"语文": 81.5, "数学": 78.0, "英语": 71.0, "科学": 92.5, "社会": 49.0}, "total": 372.0, "gap": -5.0, "weak": ["语文", "科学", "社会"]}, {"seq": 19, "cls": 11, "name": "叶欣儒", "scores": {"语文": 73.0, "数学": 23.0, "英语": 36.5, "科学": 52.5, "社会": 57.0}, "total": 242.0, "gap": -135.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 20, "cls": 11, "name": "梁鸣宇", "scores": {"语文": 68.5, "数学": 26.0, "英语": 49.5, "科学": 59.0, "社会": 50.0}, "total": 253.0, "gap": -124.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 21, "cls": 11, "name": "孙林洋", "scores": {"语文": 70.5, "数学": 40.0, "英语": 63.0, "科学": 60.0, "社会": 51.0}, "total": 284.5, "gap": -92.5, "weak": ["语文", "数学", "科学", "社会"]}, {"seq": 22, "cls": 11, "name": "黄忆芯", "scores": {"语文": 86.0, "数学": 61.0, "英语": 61.0, "科学": 63.0, "社会": 43.0}, "total": 314.0, "gap": -63.0, "weak": ["数学", "科学", "社会"]}, {"seq": 23, "cls": 11, "name": "邢邵冉", "scores": {"语文": 83.5, "数学": 67.0, "英语": 60.0, "科学": 57.0, "社会": 53.0}, "total": 320.5, "gap": -56.5, "weak": ["数学", "科学", "社会"]}, {"seq": 24, "cls": 11, "name": "陈航", "scores": {"语文": 75.0, "数学": 81.0, "英语": 49.0, "科学": 67.0, "社会": 54.0}, "total": 326.0, "gap": -51.0, "weak": ["语文", "英语", "科学", "社会"]}, {"seq": 25, "cls": 11, "name": "何琪好", "scores": {"语文": 79.5, "数学": 88.0, "英语": 50.5, "科学": 69.0, "社会": 47.0}, "total": 334.0, "gap": -43.0, "weak": ["语文", "英语", "科学", "社会"]}, {"seq": 26, "cls": 11, "name": "王诗源", "scores": {"语文": 83.0, "数学": 97.0, "英语": 58.0, "科学": 76.0, "社会": 44.0}, "total": 358.0, "gap": -19.0, "weak": ["英语", "科学", "社会"]}, {"seq": 27, "cls": 11, "name": "郑梓依", "scores": {"语文": 83.5, "数学": 88.0, "英语": 56.5, "科学": 78.5, "社会": 57.0}, "total": 363.5, "gap": -13.5, "weak": ["英语", "科学", "社会"]}, {"seq": 28, "cls": 11, "name": "夏一菲", "scores": {"语文": 85.0, "数学": 98.0, "英语": 42.5, "科学": 82.5, "社会": 56.0}, "total": 364.0, "gap": -13.0, "weak": ["英语", "科学", "社会"]}, {"seq": 29, "cls": 11, "name": "郑羽然", "scores": {"语文": 93.0, "数学": 75.0, "英语": 49.0, "科学": 84.5, "社会": 67.0}, "total": 368.5, "gap": -8.5, "weak": ["数学", "英语", "科学"]}, {"seq": 30, "cls": 12, "name": "叶欣鸿", "scores": {"语文": 50.0, "数学": 28.0, "英语": 27.0, "科学": 61.5, "社会": 41.0}, "total": 207.5, "gap": -169.5, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 31, "cls": 12, "name": "卢俊程", "scores": {"语文": 65.5, "数学": 25.0, "英语": 30.0, "科学": 115.5, "社会": 50.0}, "total": 286.0, "gap": -91.0, "weak": ["语文", "数学", "英语", "社会"]}, {"seq": 32, "cls": 12, "name": "池俊衡", "scores": {"语文": 76.5, "数学": 79.0, "英语": 42.5, "科学": 69.0, "社会": 38.0}, "total": 305.0, "gap": -72.0, "weak": ["语文", "英语", "科学", "社会"]}, {"seq": 33, "cls": 12, "name": "黄国彬", "scores": {"语文": 85.0, "数学": 69.0, "英语": 49.0, "科学": 72.0, "社会": 50.0}, "total": 325.0, "gap": -52.0, "weak": ["数学", "英语", "科学", "社会"]}, {"seq": 34, "cls": 12, "name": "纪涵月", "scores": {"语文": 87.0, "数学": 80.0, "英语": 45.0, "科学": 77.5, "社会": 50.0}, "total": 339.5, "gap": -37.5, "weak": ["英语", "科学", "社会"]}, {"seq": 35, "cls": 12, "name": "王芷轩", "scores": {"语文": 89.5, "数学": 64.0, "英语": 73.5, "科学": 66.5, "社会": 55.0}, "total": 348.5, "gap": -28.5, "weak": ["数学", "科学", "社会"]}, {"seq": 36, "cls": 12, "name": "李裕豪", "scores": {"语文": 85.0, "数学": 93.0, "英语": 44.5, "科学": 82.0, "社会": 47.0}, "total": 351.5, "gap": -25.5, "weak": ["英语", "科学", "社会"]}, {"seq": 37, "cls": 13, "name": "张博宇", "scores": {"语文": 69.0, "数学": 82.0, "英语": 61.0, "科学": 67.5, "社会": 57.0}, "total": 336.5, "gap": -40.5, "weak": ["语文", "科学", "社会"]}, {"seq": 38, "cls": 13, "name": "任贞玮", "scores": {"语文": 81.0, "数学": 72.0, "英语": 64.0, "科学": 75.0, "社会": 55.0}, "total": 347.0, "gap": -30.0, "weak": ["语文", "数学", "科学", "社会"]}, {"seq": 39, "cls": 13, "name": "陈茹萱", "scores": {"语文": 84.0, "数学": 86.0, "英语": 58.0, "科学": 77.0, "社会": 55.0}, "total": 360.0, "gap": -17.0, "weak": ["英语", "科学", "社会"]}, {"seq": 40, "cls": 13, "name": "季冠宇", "scores": {"语文": 80.5, "数学": 72.0, "英语": 54.5, "科学": 99.0, "社会": 67.0}, "total": 373.0, "gap": -4.0, "weak": ["语文", "数学", "英语"]}, {"seq": 41, "cls": 13, "name": "刘萱萱", "scores": {"语文": 91.0, "数学": 73.0, "英语": 75.5, "科学": 74.0, "社会": 62.0}, "total": 375.5, "gap": -1.5, "weak": ["数学", "科学"]}, {"seq": 42, "cls": 14, "name": "陈潘昊", "scores": {"语文": 68.5, "数学": 52.0, "英语": 35.5, "科学": 60.0, "社会": 60.0}, "total": 276.0, "gap": -101.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 43, "cls": 14, "name": "朱雨轩", "scores": {"语文": 82.5, "数学": 38.0, "英语": 48.0, "科学": 71.5, "社会": 51.0}, "total": 291.0, "gap": -86.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 44, "cls": 14, "name": "倪恩杰", "scores": {"语文": 85.0, "数学": 38.0, "英语": 46.5, "科学": 76.0, "社会": 70.0}, "total": 315.5, "gap": -61.5, "weak": ["数学", "英语", "科学"]}, {"seq": 45, "cls": 14, "name": "沈诺", "scores": {"语文": 73.0, "数学": 41.0, "英语": 40.0, "科学": 104.0, "社会": 62.0}, "total": 320.0, "gap": -57.0, "weak": ["语文", "数学", "英语"]}, {"seq": 46, "cls": 14, "name": "周诗雅", "scores": {"语文": 80.0, "数学": 66.0, "英语": 46.5, "科学": 84.5, "社会": 54.0}, "total": 331.0, "gap": -46.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"seq": 47, "cls": 14, "name": "许震霆", "scores": {"语文": 84.5, "数学": 67.0, "英语": 43.5, "科学": 87.0, "社会": 75.0}, "total": 357.0, "gap": -20.0, "weak": ["数学", "英语", "科学"]}, {"seq": 48, "cls": 14, "name": "李惠敏", "scores": {"语文": 89.5, "数学": 79.0, "英语": 53.5, "科学": 77.5, "社会": 72.0}, "total": 371.5, "gap": -5.5, "weak": ["英语", "科学"]}], "class_below": {"1": {"total": 48, "above": 48, "below": 0, "rate": 100.0, "students": []}, "2": {"total": 46, "above": 46, "below": 0, "rate": 100.0, "students": []}, "3": {"total": 47, "above": 47, "below": 0, "rate": 100.0, "students": []}, "4": {"total": 40, "above": 40, "below": 0, "rate": 100.0, "students": []}, "5": {"total": 43, "above": 40, "below": 3, "rate": 93.0, "students": [{"name": "林子辰", "scores": {"语文": 91.5, "数学": 53.0, "英语": 61.5, "科学": 90.0, "社会": 54.0}, "total": 350.0, "gap": -27.0, "weak": ["数学", "科学", "社会"]}, {"name": "郭君浩", "scores": {"语文": 73.5, "数学": 70.0, "英语": 57.0, "科学": 101.0, "社会": 63.0}, "total": 364.5, "gap": -12.5, "weak": ["语文", "数学", "英语"]}, {"name": "李明翰", "scores": {"语文": 80.0, "数学": 104.0, "英语": 44.0, "科学": 91.5, "社会": 49.0}, "total": 368.5, "gap": -8.5, "weak": ["语文", "英语", "科学", "社会"]}]}, "6": {"total": 45, "above": 45, "below": 0, "rate": 100.0, "students": []}, "7": {"total": 47, "above": 46, "below": 1, "rate": 97.9, "students": [{"name": "缪世豪", "scores": {"语文": 75.0, "数学": 72.0, "英语": 71.0, "科学": 69.0, "社会": 63.0}, "total": 350.0, "gap": -27.0, "weak": ["语文", "数学", "科学"]}]}, "8": {"total": 38, "above": 37, "below": 1, "rate": 97.4, "students": [{"name": "金如妍", "scores": {"语文": 88.5, "数学": 61.0, "英语": 53.5, "科学": 93.0, "社会": 71.0}, "total": 367.0, "gap": -10.0, "weak": ["数学", "英语", "科学"]}]}, "9": {"total": 43, "above": 37, "below": 6, "rate": 86.0, "students": [{"name": "蔡昊然", "scores": {"语文": 65.5, "数学": 60.0, "英语": 50.0, "科学": 68.0, "社会": 52.0}, "total": 295.5, "gap": -81.5, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "廖乾方", "scores": {"语文": 79.5, "数学": 63.0, "英语": 50.5, "科学": 73.5, "社会": 47.0}, "total": 313.5, "gap": -63.5, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "薛博淳", "scores": {"语文": 77.5, "数学": 61.0, "英语": 58.5, "科学": 85.0, "社会": 43.0}, "total": 325.0, "gap": -52.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "汤嘉琪", "scores": {"语文": 75.5, "数学": 79.0, "英语": 64.0, "科学": 66.0, "社会": 43.0}, "total": 327.5, "gap": -49.5, "weak": ["语文", "科学", "社会"]}, {"name": "池皓宇", "scores": {"语文": 83.5, "数学": 92.0, "英语": 72.5, "科学": 63.5, "社会": 49.0}, "total": 360.5, "gap": -16.5, "weak": ["科学", "社会"]}, {"name": "贾一冉", "scores": {"语文": 67.5, "数学": 84.0, "英语": 54.0, "科学": 115.5, "社会": 46.0}, "total": 367.0, "gap": -10.0, "weak": ["语文", "英语", "社会"]}]}, "10": {"total": 43, "above": 36, "below": 7, "rate": 83.7, "students": [{"name": "张雅婷", "scores": {"语文": 76.0, "数学": 61.0, "英语": 48.0, "科学": 45.0, "社会": 42.0}, "total": 272.0, "gap": -105.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "何依挛", "scores": {"语文": 62.5, "数学": 74.0, "英语": 58.5, "科学": 69.5, "社会": 34.0}, "total": 298.5, "gap": -78.5, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "陈睿雨", "scores": {"语文": 93.5, "数学": 58.0, "英语": 50.0, "科学": 57.5, "社会": 57.0}, "total": 316.0, "gap": -61.0, "weak": ["数学", "英语", "科学", "社会"]}, {"name": "郑睿", "scores": {"语文": 84.0, "数学": 47.0, "英语": 76.0, "科学": 57.0, "社会": 56.0}, "total": 320.0, "gap": -57.0, "weak": ["数学", "科学", "社会"]}, {"name": "许姝彦", "scores": {"语文": 79.5, "数学": 85.0, "英语": 55.0, "科学": 89.0, "社会": 50.0}, "total": 358.5, "gap": -18.5, "weak": ["语文", "英语", "科学", "社会"]}, {"name": "虞瑞阳", "scores": {"语文": 87.5, "数学": 73.0, "英语": 40.5, "科学": 103.0, "社会": 62.0}, "total": 366.0, "gap": -11.0, "weak": ["数学", "英语"]}, {"name": "蔡均均", "scores": {"语文": 81.5, "数学": 78.0, "英语": 71.0, "科学": 92.5, "社会": 49.0}, "total": 372.0, "gap": -5.0, "weak": ["语文", "科学", "社会"]}]}, "11": {"total": 44, "above": 33, "below": 11, "rate": 75.0, "students": [{"name": "叶欣儒", "scores": {"语文": 73.0, "数学": 23.0, "英语": 36.5, "科学": 52.5, "社会": 57.0}, "total": 242.0, "gap": -135.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "梁鸣宇", "scores": {"语文": 68.5, "数学": 26.0, "英语": 49.5, "科学": 59.0, "社会": 50.0}, "total": 253.0, "gap": -124.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "孙林洋", "scores": {"语文": 70.5, "数学": 40.0, "英语": 63.0, "科学": 60.0, "社会": 51.0}, "total": 284.5, "gap": -92.5, "weak": ["语文", "数学", "科学", "社会"]}, {"name": "黄忆芯", "scores": {"语文": 86.0, "数学": 61.0, "英语": 61.0, "科学": 63.0, "社会": 43.0}, "total": 314.0, "gap": -63.0, "weak": ["数学", "科学", "社会"]}, {"name": "邢邵冉", "scores": {"语文": 83.5, "数学": 67.0, "英语": 60.0, "科学": 57.0, "社会": 53.0}, "total": 320.5, "gap": -56.5, "weak": ["数学", "科学", "社会"]}, {"name": "陈航", "scores": {"语文": 75.0, "数学": 81.0, "英语": 49.0, "科学": 67.0, "社会": 54.0}, "total": 326.0, "gap": -51.0, "weak": ["语文", "英语", "科学", "社会"]}, {"name": "何琪好", "scores": {"语文": 79.5, "数学": 88.0, "英语": 50.5, "科学": 69.0, "社会": 47.0}, "total": 334.0, "gap": -43.0, "weak": ["语文", "英语", "科学", "社会"]}, {"name": "王诗源", "scores": {"语文": 83.0, "数学": 97.0, "英语": 58.0, "科学": 76.0, "社会": 44.0}, "total": 358.0, "gap": -19.0, "weak": ["英语", "科学", "社会"]}, {"name": "郑梓依", "scores": {"语文": 83.5, "数学": 88.0, "英语": 56.5, "科学": 78.5, "社会": 57.0}, "total": 363.5, "gap": -13.5, "weak": ["英语", "科学", "社会"]}, {"name": "夏一菲", "scores": {"语文": 85.0, "数学": 98.0, "英语": 42.5, "科学": 82.5, "社会": 56.0}, "total": 364.0, "gap": -13.0, "weak": ["英语", "科学", "社会"]}, {"name": "郑羽然", "scores": {"语文": 93.0, "数学": 75.0, "英语": 49.0, "科学": 84.5, "社会": 67.0}, "total": 368.5, "gap": -8.5, "weak": ["数学", "英语", "科学"]}]}, "12": {"total": 43, "above": 36, "below": 7, "rate": 83.7, "students": [{"name": "叶欣鸿", "scores": {"语文": 50.0, "数学": 28.0, "英语": 27.0, "科学": 61.5, "社会": 41.0}, "total": 207.5, "gap": -169.5, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "卢俊程", "scores": {"语文": 65.5, "数学": 25.0, "英语": 30.0, "科学": 115.5, "社会": 50.0}, "total": 286.0, "gap": -91.0, "weak": ["语文", "数学", "英语", "社会"]}, {"name": "池俊衡", "scores": {"语文": 76.5, "数学": 79.0, "英语": 42.5, "科学": 69.0, "社会": 38.0}, "total": 305.0, "gap": -72.0, "weak": ["语文", "英语", "科学", "社会"]}, {"name": "黄国彬", "scores": {"语文": 85.0, "数学": 69.0, "英语": 49.0, "科学": 72.0, "社会": 50.0}, "total": 325.0, "gap": -52.0, "weak": ["数学", "英语", "科学", "社会"]}, {"name": "纪涵月", "scores": {"语文": 87.0, "数学": 80.0, "英语": 45.0, "科学": 77.5, "社会": 50.0}, "total": 339.5, "gap": -37.5, "weak": ["英语", "科学", "社会"]}, {"name": "王芷轩", "scores": {"语文": 89.5, "数学": 64.0, "英语": 73.5, "科学": 66.5, "社会": 55.0}, "total": 348.5, "gap": -28.5, "weak": ["数学", "科学", "社会"]}, {"name": "李裕豪", "scores": {"语文": 85.0, "数学": 93.0, "英语": 44.5, "科学": 82.0, "社会": 47.0}, "total": 351.5, "gap": -25.5, "weak": ["英语", "科学", "社会"]}]}, "13": {"total": 43, "above": 38, "below": 5, "rate": 88.4, "students": [{"name": "张博宇", "scores": {"语文": 69.0, "数学": 82.0, "英语": 61.0, "科学": 67.5, "社会": 57.0}, "total": 336.5, "gap": -40.5, "weak": ["语文", "科学", "社会"]}, {"name": "任贞玮", "scores": {"语文": 81.0, "数学": 72.0, "英语": 64.0, "科学": 75.0, "社会": 55.0}, "total": 347.0, "gap": -30.0, "weak": ["语文", "数学", "科学", "社会"]}, {"name": "陈茹萱", "scores": {"语文": 84.0, "数学": 86.0, "英语": 58.0, "科学": 77.0, "社会": 55.0}, "total": 360.0, "gap": -17.0, "weak": ["英语", "科学", "社会"]}, {"name": "季冠宇", "scores": {"语文": 80.5, "数学": 72.0, "英语": 54.5, "科学": 99.0, "社会": 67.0}, "total": 373.0, "gap": -4.0, "weak": ["语文", "数学", "英语"]}, {"name": "刘萱萱", "scores": {"语文": 91.0, "数学": 73.0, "英语": 75.5, "科学": 74.0, "社会": 62.0}, "total": 375.5, "gap": -1.5, "weak": ["数学", "科学"]}]}, "14": {"total": 43, "above": 36, "below": 7, "rate": 83.7, "students": [{"name": "陈潘昊", "scores": {"语文": 68.5, "数学": 52.0, "英语": 35.5, "科学": 60.0, "社会": 60.0}, "total": 276.0, "gap": -101.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "朱雨轩", "scores": {"语文": 82.5, "数学": 38.0, "英语": 48.0, "科学": 71.5, "社会": 51.0}, "total": 291.0, "gap": -86.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "倪恩杰", "scores": {"语文": 85.0, "数学": 38.0, "英语": 46.5, "科学": 76.0, "社会": 70.0}, "total": 315.5, "gap": -61.5, "weak": ["数学", "英语", "科学"]}, {"name": "沈诺", "scores": {"语文": 73.0, "数学": 41.0, "英语": 40.0, "科学": 104.0, "社会": 62.0}, "total": 320.0, "gap": -57.0, "weak": ["语文", "数学", "英语"]}, {"name": "周诗雅", "scores": {"语文": 80.0, "数学": 66.0, "英语": 46.5, "科学": 84.5, "社会": 54.0}, "total": 331.0, "gap": -46.0, "weak": ["语文", "数学", "英语", "科学", "社会"]}, {"name": "许震霆", "scores": {"语文": 84.5, "数学": 67.0, "英语": 43.5, "科学": 87.0, "社会": 75.0}, "total": 357.0, "gap": -20.0, "weak": ["数学", "英语", "科学"]}, {"name": "李惠敏", "scores": {"语文": 89.5, "数学": 79.0, "英语": 53.5, "科学": 77.5, "社会": 72.0}, "total": 371.5, "gap": -5.5, "weak": ["英语", "科学"]}]}, "15": {"total": 20, "above": 20, "below": 0, "rate": 100.0, "students": []}, "16": {"total": 25, "above": 25, "below": 0, "rate": 100.0, "students": []}}};
+
+function init(){
+  renderOverview();
+  renderCharts();
+  renderRankTable();
+  renderRefTable();
+  renderBelowTable();
+  renderClassSelect();
+  showClassDetail();
+  document.getElementById('analysisNote').innerHTML=
+    '<p><b>1. 数据来源：</b>2025-2 九年级中考二模原始成绩（参与统计'+D.total_n+'人，剔除未参与'+ (682-D.total_n) +'人）</p>'+
+    '<p><b>2. 普高线：</b>'+D.cutoff+'分（教育局划定）。统计以实际参加考试人数为基准。</p>'+
+    '<p><b>3. 学科参考临界线：</b>基于线性回归法，利用全体数据拟合"学科=α+β×总分"，代入总分='+D.cutoff+'反推。该线表示：若学生总分恰好为'+D.cutoff+'分，理论上各科应达到的分数水平。</p>'+
+    '<p><b>4. 薄弱学科标注：</b>未上线学生中，若某科分数低于该科参考临界线，则该科标记为薄弱学科（红色底纹）。</p>';
+}
+
+// ── Overview ──
+function renderOverview(){
+  var g=document.getElementById('overviewGrid');
+  g.innerHTML=
+    '<div class="stat-card"><div class="label">参与考试人数</div><div class="value">'+D.total_n+'人</div></div>'+
+    '<div class="stat-card"><div class="label">上线人数</div><div class="value">'+D.total_above+'人</div><div class="sub">≥'+D.cutoff+'分</div></div>'+
+    '<div class="stat-card warn"><div class="label">未上线人数</div><div class="value">'+D.total_below+'人</div><div class="sub"><'+D.cutoff+'分</div></div>'+
+    '<div class="stat-card"><div class="label">全校普高上线率</div><div class="value">'+D.total_rate+'%</div></div>';
+
+  var sg=document.getElementById('subjectGrid');
+  var s=D.subjects;
+  var rl=D.ref_lines;
+  var ws=D.weak_summary;
+  sg.innerHTML='';
+  s.forEach(function(sn){
+    sg.innerHTML+='<div class="stat-card"><div class="label">'+sn+'参考临界线</div><div class="value" style="color:#CC0000">'+rl[sn].ref+'分</div><div class="sub">R²='+rl[sn].r2+' | 未达标'+ws[sn]+'人</div></div>';
+  });
+}
+
+// ── Charts ──
+function renderCharts(){
+  var cd=D.class_data.slice().sort(function(a,b){return b.上线率-a.上线率;});
+  new Chart(document.getElementById('rateChart'),{
+    type:'bar',data:{labels:cd.map(function(d){return d.班级+'班'}),
+      datasets:[{label:'上线率',data:cd.map(function(d){return (d.上线率*100).toFixed(1)}),
+        backgroundColor:cd.map(function(d){return d.上线率>=1?'#2d8a4e':d.上线率>=0.85?'#66BB6A':'#FFA726';}),
+        borderRadius:4}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+      plugins:{legend:{display:false},
+        annotation:{annotations:{line1:{type:'line',yMin:100,yMax:100,borderColor:'#CC0000',borderWidth:2,borderDash:[6,4],label:{display:true,content:'100%',position:'end'}}}}},
+      scales:{x:{beginAtZero:true,max:105,title:{display:true,text:'上线率 (%)'},ticks:{callback:function(v){return v+'%'}}}}
+    }
+  });
+
+  var ws=D.weak_summary, sn=D.subjects;
+  new Chart(document.getElementById('weakChart'),{
+    type:'bar',data:{labels:sn,
+      datasets:[{label:'未达标人数',data:sn.map(function(s){return ws[s];}),
+        backgroundColor:['#E65100','#1565C0','#CC0000','#2E7D32','#6A1B9A'],borderRadius:6}]
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{beginAtZero:true,title:{display:true,text:'未达标人数'},max:50}}
+    }
+  });
+}
+
+// ── Rank Table ──
+function renderRankTable(){
+  var cd=D.class_data.slice().sort(function(a,b){return b.上线率-a.上线率;});
+  var h='';
+  cd.forEach(function(d,i){
+    var status=d.上线率>=1?'<span class="bar-green">✓ 全员上线</span>':(d.上线率>=0.9?'<span class="bar-green">良好</span>':'<span class="bar-red">⚠ 关注</span>');
+    var cls=d.未上线人数>0?'ybg':'';
+    h+='<tr class="'+cls+'"><td>'+(i+1)+'</td><td><b>'+d.班级+'</b></td><td>'+d.参考人数+'</td><td>'+d.上线人数+'</td>';
+    h+='<td class="'+(d.未上线人数>0?'red':'')+'">'+d.未上线人数+'</td>';
+    h+='<td><b>'+(d.上线率*100).toFixed(1)+'%</b></td><td>'+status+'</td></tr>';
+  });
+  document.getElementById('rankBody').innerHTML=h;
+}
+
+// ── Ref Table ──
+function renderRefTable(){
+  var rl=D.ref_lines, ws=D.weak_summary, s=D.subjects, h='';
+  s.forEach(function(sn){
+    var r=rl[sn];
+    h+='<tr><td><b>'+sn+'</b></td><td>'+r.a+'</td><td>'+r.b+'</td><td>'+r.r2+'</td><td>'+(r.a+r.b*D.cutoff).toFixed(2)+'</td>';
+    h+='<td class="red"><b>'+r.ref+'分</b></td><td class="red">'+ws[sn]+'人</td><td>'+(ws[sn]/D.total_below*100).toFixed(1)+'%</td></tr>';
+  });
+  document.getElementById('refBody').innerHTML=h;
+}
+
+// ── Below Student Table ──
+function renderBelowTable(){
+  var cf=document.getElementById('classFilter');
+  cf.innerHTML='<option value="">全部班级</option>';
+  for(var i=1;i<=16;i++) cf.innerHTML+='<option value="'+i+'">'+i+'班</option>';
+
+  var h='';
+  D.below_students.forEach(function(d){
+    var weakStr=d.weak.join('、')||'—';
+    h+='<tr data-name="'+d.name+'" data-cls="'+d.cls+'" data-weak="'+weakStr+'">';
+    h+='<td>'+d.seq+'</td><td>'+d.cls+'</td><td>'+d.name+'</td>';
+    D.subjects.forEach(function(s){
+      var below=d.weak.indexOf(s)>=0;
+      h+='<td class="'+(below?'red rbg':'')+'">'+(d.scores[s]!==null?d.scores[s]:'—')+'</td>';
+    });
+    h+='<td><b>'+d.total+'</b></td><td class="red">'+d.gap+'</td>';
+    h+='<td class="red">'+weakStr+'</td><td>'+d.weak.length+'</td></tr>';
+  });
+  document.getElementById('belowBody').innerHTML=h;
+  document.getElementById('belowCount').textContent='共'+D.below_students.length+'人';
+  filterBelow();
+}
+
+function filterBelow(){
+  var search=(document.getElementById('searchInput').value||'').toLowerCase();
+  var cls=document.getElementById('classFilter').value;
+  var weakOnly=document.getElementById('weakFilter').checked;
+  var rows=document.querySelectorAll('#belowBody tr'), cnt=0;
+  rows.forEach(function(r){
+    var name=(r.dataset.name||'').toLowerCase();
+    var c=r.dataset.cls||'';
+    var w=r.dataset.weak||'';
+    var ok=(!search||name.indexOf(search)>=0)&&(!cls||c===cls)&&(!weakOnly||(w!=='—'&&w!==''));
+    r.style.display=ok?'':'none'; if(ok)cnt++;
+  });
+  document.getElementById('resultCount').textContent='显示 '+cnt+' 条';
+}
+
+// ── Class Detail ──
+function renderClassSelect(){
+  var sel=document.getElementById('clsDetailSelect');
+  var keys=Object.keys(D.class_below).sort(function(a,b){return parseInt(a)-parseInt(b);});
+  keys.forEach(function(k){
+    var cb=D.class_below[k];
+    sel.innerHTML+='<option value="'+k+'">'+k+'班 ('+cb.below+'人未上线 / '+cb.total+'人参考 / 上线率'+cb.rate+'%)</option>';
+  });
+}
+
+function showClassDetail(){
+  var k=document.getElementById('clsDetailSelect').value;
+  if(!k){var keys=Object.keys(D.class_below);if(keys.length>0)k=keys[0];else return;}
+  var cb=D.class_below[k];
+  document.getElementById('clsDetailInfo').textContent=cb.below+'人未上线 | '+cb.total+'人参考 | 上线率'+cb.rate+'%';
+  var h='';
+  cb.students.forEach(function(d,i){
+    var ws=d.weak.join('、')||'—';
+    h+='<tr><td>'+(i+1)+'</td><td>'+d.name+'</td>';
+    D.subjects.forEach(function(s){
+      var below=d.weak.indexOf(s)>=0;
+      h+='<td class="'+(below?'red rbg':'')+'">'+(d.scores[s]!==null?d.scores[s]:'—')+'</td>';
+    });
+    h+='<td><b>'+d.total+'</b></td><td class="red">'+d.gap+'</td><td class="red">'+ws+'</td><td>'+d.weak.length+'</td></tr>';
+  });
+  document.getElementById('clsDetailBody').innerHTML=h||'<tr><td colspan="11">该班无未上线学生 ✓</td></tr>';
+}
+
+// ── Font Control ──
+var fsLevel=0, fsMap={'-2':0.75,'-1':0.85,'0':1,'1':1.15,'2':1.3,'3':1.5};
+function changeFontSize(d){fsLevel=Math.max(-2,Math.min(3,fsLevel+d));applyFS();}
+function resetFontSize(){fsLevel=0;applyFS();}
+function applyFS(){
+  var s=fsMap[fsLevel];
+  document.getElementById('sizeDisplay').textContent=Math.round(s*100)+'%';
+  var r=document.documentElement.style;
+  r.setProperty('--fs-base',(14*s)+'px'); r.setProperty('--fs-h1',(24*s)+'px');
+  r.setProperty('--fs-h2',(18*s)+'px'); r.setProperty('--fs-card-label',(13*s)+'px');
+  r.setProperty('--fs-card-value',(22*s)+'px'); r.setProperty('--fs-card-sub',(11*s)+'px');
+  r.setProperty('--fs-table',(13*s)+'px'); r.setProperty('--fs-note',(12*s)+'px');
+  r.setProperty('--fs-tab',(13*s)+'px');
+}
+
+init();
+</script>
+</body>
+</html>
